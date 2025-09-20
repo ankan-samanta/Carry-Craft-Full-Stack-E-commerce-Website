@@ -1,12 +1,17 @@
 const mongoose= require('mongoose');
+const config=require("config");
 
-mongoose.connect("mongodb://127.0.0.1:27017/carrycraft")
+
+const dbgr=require("debug")("development:mongoose");
+//message comes from mongoose
+
+mongoose.connect(`${config.get("MONGODB_URI")}/carrycraft`)
 .then(function(){
-    console.log("Mongoose connected successfully");
+    dbgr("Mongoose connected successfully");
 })
 .catch(function(err){
-    console.log("Mongoose connection failed");
-    console.log(err);
+    dbgr("Mongoose connection failed");
+    dbgr(err);
 });
 
 module.exports=mongoose.connection
