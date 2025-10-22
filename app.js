@@ -9,6 +9,7 @@ const productsRouter=require('./routes/productsRouter');
 const indexRouter = require('./routes/index');
 const expressSession=require("express-session");
 const flash=require("connect-flash");
+// const isLoggedIn=require("./middlewares/isLoggedIn");
 
 require('dotenv').config();
 
@@ -32,6 +33,7 @@ app.use(flash());
 // });
 
 
+// app.use(isLoggedIn);
 
 app.use("/", indexRouter);   
 app.use("/owners", ownersRouter);

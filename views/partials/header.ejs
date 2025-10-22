@@ -4,23 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CarryCraft</title>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body class="font-['helvetica_now_display']">
-    <nav class="w-full flex justify-between px-5 py-3">
+    <nav class="w-full flex justify-between px-5 py-3 fixed top-0 left-0 z-50 bg-white/20 shadow-sm backdrop-blur-sm items-center z-[10]">
 <h1 class="text-3xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent drop-shadow-lg">
   CarryCraft
 </h1>
-<% var loggedin = typeof loggedin !=="undefined"?loggedin:true %>
+<% var loggedin = !!loggedin %>
 <% if (loggedin) {%>
    <div class="flex gap-5 text-lg">
-    <a href="/shop">Shop</a>
-    <a href="/cart">cart</a>
-    <a href="/users/myaccount">My Account</a>
-    <a class="text-red-700 font-bold" href="/users/logout">Logout</a>
+    <a href="/shop" class="<%= activePage === 'shop' ? 'font-bold text-gray-400' : '' %> hover:text-gray-400 transition-colors">Shop</a>
+    <a href="/cart" class="<%= activePage === 'cart' ? 'font-bold text-gray-400' : '' %> hover:text-gray-400 transition-colors">cart</a>
+    <a href="#" class="hover:text-gray-400 transition-colors"> <span>Hello : </span>
+  <span class="font-bold"><%= user.fullname %>..🖐🏻</span></a>
+    <a class="text-red-900 font-bold hover:text-red-500 transition-colors" href="/users/logout">Logout</a>
 </div>
  <%}%>
+ <!-- <% var loggedin = typeof loggedin !== "undefined" && loggedin %>
+<% if (loggedin) {%>
+    <div class="flex gap-5 text-lg">
+        <a href="/shop">Shop</a>
+        <a href="/cart">cart</a>
+        <a href="/users/myaccount">My Account</a>
+        <a class="text-red-700 font-bold" href="/users/logout">Logout</a>
+    </div>
+<%}%> -->
     </nav>
