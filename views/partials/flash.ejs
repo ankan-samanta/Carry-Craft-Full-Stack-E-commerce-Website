@@ -1,11 +1,28 @@
 <% if (typeof success !== 'undefined' && success.length > 0) { %>
-  <div id="flash-success" class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-green-500 text-white shadow">
+  <div id="flash-success" class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-green-500 text-white shadow-md z-[1000]">
     <%= success[0] %>
   </div>
 <% } %>
 
 <% if (typeof error !== 'undefined' && error.length > 0) { %>
-  <div id="flash-error" class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-red-500 text-white shadow">
+  <div id="flash-error" class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-red-500 text-white shadow-md z-[1000]">
     <%= error[0] %>
   </div>
 <% } %>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const flashSuccess = document.getElementById('flash-success');
+    const flashError = document.getElementById('flash-error');
+    function fade(el) {
+      if (!el) return;
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-10px)';
+        setTimeout(() => el.remove(), 700);
+      }, 3000);
+    }
+    fade(flashSuccess);
+    fade(flashError);
+  });
+</script>

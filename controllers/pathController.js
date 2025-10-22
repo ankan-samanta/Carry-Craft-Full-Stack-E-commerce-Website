@@ -90,6 +90,8 @@ module.exports.loginUser=async function(req,res){
       httpOnly: true,
       maxAge: 60 * 60 * 1000 // 1 hour
     });
+                req.flash("success", "Login successful!");  // <-- Add this
+
              res.redirect("/shop");
         }else{
             req.flash("error","email or password encrypt");
